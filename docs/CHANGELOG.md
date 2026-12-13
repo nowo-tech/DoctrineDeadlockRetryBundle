@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.2.1] - 2026-12-13](#321---2026-12-13)
 - [[3.2.0] - 2026-11-18](#320---2026-11-18)
 - [[3.1.0] - 2026-11-17](#310---2026-11-17)
 - [[3.0.0] - 2026-11-15](#300---2026-11-15)
@@ -34,6 +35,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and a forward-compatibility workflow runs the suite on PHP 8.6 and on Symfony 8.2.
@@ -46,6 +49,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Demo: `demo/symfony8/composer.lock` now installs nowo-tech/transaction-doctrine 1.6.0. The locks of 3.0.0 and 3.2.0 did not install nowo-tech/transaction-doctrine, which the bundle already required (^1.5): the demo installs from its lock, so it would fail with class not found on the first lock conflict (`ConflictCode`). The bundle's composer.json constraint was already right; hosts are not affected.
 - Demo: Symfony 8.2.
+
+[3.2.1]: https://github.com/nowo-tech/DoctrineDeadlockRetryBundle/releases/tag/v3.2.1
 
 ## [3.2.0] - 2026-11-18
 
