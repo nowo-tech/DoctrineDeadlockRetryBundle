@@ -35,6 +35,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: the
+  retry profiles and `retry_after_seconds` are needed while the database is failing (rule 6), and the rest is service
+  wiring decided when the container is built, so the bundle has no settings port and no `runtime_settings` option. No
+  code change.
+
 ## [3.2.1] - 2026-12-13
 
 ### Changed

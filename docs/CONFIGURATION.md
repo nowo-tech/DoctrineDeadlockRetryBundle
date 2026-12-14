@@ -168,3 +168,23 @@ With several entity managers, point the service at the one whose writes you retr
 nowo_doctrine_deadlock_retry:
     entity_manager: orders   # uses doctrine.orm.orders_entity_manager and resets "orders" through ManagerRegistry
 ```
+
+### Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The bundle runs exactly when the database is failing: it retries a deadlocked or timed-out write, repairs the
+connection and maps the failure to an HTTP answer. Its settings are therefore **needed while the database is not
+usable** (rule 6), and reading them from the database inside a broken or rolled-back transaction would fail the same
+way or open a new transaction on the connection being repaired. The rest is service wiring decided when the container
+is built. The bundle owns no secret, stores nothing and makes no outbound request.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `profiles.<name>.*` (`max_retries`, `backoff_base_ms`, `sleep_ms`, `backoff_max_ms`, `backoff_min_ms`, `jitter`, `retry_lock_wait_timeout`, `max_total_ms`, `rollback_on_deadlock`) | int / enum / bool | see [Profile options](#profile-options) | no | yes | read while the database is failing; each profile is a service built and cross-validated (min ≤ max, budget ≥ min) when the container is compiled |
+| `default_profile`, `transaction_runner.profile` | string / string\|null | `default` / `null` | no | yes | wiring: must name a profile defined above (checked at build time) |
+| `retry_after_seconds` | int (≥ 0) | `1` | no | yes | the `Retry-After` of a lock-conflict answer, produced while the database is failing |
+| `entity_manager` | string\|null | `null` | no | yes | database wiring: which entity manager is flushed and reset |
+| `worker_guard.*` (`enabled`, `connections`, `reset_closed_managers`, `clear_managers`, `messenger`) | bool / list | disabled | no | yes | whether the guard subscribers exist and which connections they repair (compile-time wiring) |
+| `http_mapping.*` (`enabled`, `paths`, `routes`, `conflict_exceptions`, `conflict_status`, `format`) | bool / list / enum | disabled | no | yes | whether the exception listener exists and which requests and exceptions it maps (compile-time wiring) |
