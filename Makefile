@@ -9,7 +9,7 @@ COMPOSE_BIN := $(shell docker compose version >/dev/null 2>&1 && echo "docker co
 dc = $(SHELL) -c '$(COMPOSE_BIN) -f $(COMPOSE_FILE) $(1)'
 SERVICE_PHP := php
 
-.PHONY: test-db help up down down-dev build shell install assets test test-coverage coverage-php-percent cs-check cs-fix qa clean release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor update validate setup-hooks check-no-cursor-coauthor check-open-prs strip-cursor-coauthor-from-history
+.PHONY: test-db coverage-check help up down down-dev build shell install assets test test-coverage coverage-php-percent cs-check cs-fix qa clean release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor update validate setup-hooks check-no-cursor-coauthor check-open-prs strip-cursor-coauthor-from-history
 
 help:
 	@echo "Doctrine Deadlock Retry Bundle - Development Commands"
@@ -25,7 +25,8 @@ help:
 	@echo "  install         Install Composer dependencies"
 	@echo "  assets          No-op (no frontend in this bundle)"
 	@echo "  test            Run PHPUnit tests"
-	@echo "  test-coverage   Run tests with code coverage"
+	@echo "  test-coverage   Run tests with code coverage (fails below 99% lines)"
+	@echo "  coverage-check  Fail when coverage.xml is below 99% line coverage (REQ-TEST-006)"
 	@echo "  test-db         Start MySQL 8.4, MariaDB 11.4 and 11.8, PostgreSQL 16 and run the real-database tests"
 	@echo "  cs-check        Check code style"
 	@echo "  cs-fix          Fix code style"
@@ -87,6 +88,9 @@ test-db: ensure-up
 test-coverage: ensure-up
 	@$(call dc,exec $(SERVICE_PHP) composer test-coverage) | tee coverage-php.txt
 	./.scripts/php-coverage-percent.sh coverage-php.txt
+
+coverage-check: ensure-up
+	@$(call dc,exec -T $(SERVICE_PHP) composer coverage-check)
 
 cs-check: ensure-up
 	@$(call dc,exec -T $(SERVICE_PHP) composer cs-check)

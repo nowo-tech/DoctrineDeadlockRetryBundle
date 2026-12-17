@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/doctrine-deadlock-retry-bundle`  
-**Last audited**: 2026-11-16 (3.0.0)
+**Last audited**: 2026-12-17 (24/24 against `git ls-files src`; `Http/*` of the HTTP mapping added; 21/21 on 2026-11-16, 3.0.0)
 
 Every production artifact under `src/` is listed below. Tests under `tests/` are out of Packagist scope.
 
@@ -47,6 +47,14 @@ Every production artifact under `src/` is listed below. Tests under `tests/` are
 | `Sleep/SleeperInterface.php` | Sleeper port (3.1) | FR-SLEEP-001 |
 | `Sleep/UsleepSleeper.php` | Sleeper port (3.1) | FR-SLEEP-001 |
 
+## Additions (HTTP mapping answers with an error code)
+
+| Source file | Spec section | Requirement IDs |
+| --- | --- | --- |
+| `Http/HasErrorCodeInterface.php` | An `HttpException` that carries the stable machine-readable error code (`CONFLICT_001`, `CONFLICT_002` or the domain code of a configured conflict exception) | FR-HTTP-001 |
+| `Http/ConflictResponseException.php` | The 409 answer of a lock conflict or a configured conflict exception, with its error code | FR-HTTP-001 |
+| `Http/UnavailableResponseException.php` | The 503 answer of a lock conflict (`conflict_status: 503`), with its error code | FR-HTTP-001 |
+
 ## Coverage summary
 
 | Category | Files | Mapped |
@@ -55,4 +63,5 @@ Every production artifact under `src/` is listed below. Tests under `tests/` are
 | YAML config | 1 | 1 |
 | Additions 3.0 | 11 | 11 |
 | Additions 3.1 | 3 | 3 |
-| **Total production sources** | **21** | **21** |
+| HTTP answers with an error code | 3 | 3 |
+| **Total production sources** | **24** | **24** |

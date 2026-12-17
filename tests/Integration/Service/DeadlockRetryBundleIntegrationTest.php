@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Nowo\DoctrineDeadlockRetryBundle\DependencyInjection\NowoDoctrineDeadlockRetryExtension;
 use Nowo\DoctrineDeadlockRetryBundle\Service\DeadlockRetryService;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
@@ -17,10 +18,9 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * Integration tests: bundle extension loads DeadlockRetryService with configured profiles.
- *
- * @covers \Nowo\DoctrineDeadlockRetryBundle\DependencyInjection\NowoDoctrineDeadlockRetryExtension
- * @covers \Nowo\DoctrineDeadlockRetryBundle\Service\DeadlockRetryService
  */
+#[CoversClass(NowoDoctrineDeadlockRetryExtension::class)]
+#[CoversClass(DeadlockRetryService::class)]
 final class DeadlockRetryBundleIntegrationTest extends TestCase
 {
     private EntityManagerInterface&MockObject $entityManager;

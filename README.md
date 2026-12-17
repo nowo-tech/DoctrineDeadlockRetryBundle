@@ -1,6 +1,6 @@
 # Doctrine Deadlock Retry Bundle
 
-[![CI](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle/actions/workflows/ci.yml/badge.svg)](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle/actions/workflows/ci.yml) [![Packagist Version](https://img.shields.io/packagist/v/nowo-tech/doctrine-deadlock-retry-bundle.svg?style=flat)](https://packagist.org/packages/nowo-tech/doctrine-deadlock-retry-bundle) [![Packagist Downloads](https://img.shields.io/packagist/dt/nowo-tech/doctrine-deadlock-retry-bundle.svg)](https://packagist.org/packages/nowo-tech/doctrine-deadlock-retry-bundle) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php)](https://php.net) [![Symfony](https://img.shields.io/badge/Symfony-6.4%20%7C%207.4%20%7C%208.0%20%7C%208.1-000000?logo=symfony)](https://symfony.com) [![GitHub stars](https://img.shields.io/github/stars/nowo-tech/DoctrineDeadlockRetryBundle.svg?style=social&label=Star)](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle) [![Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen)](#tests-and-coverage)
+[![CI](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle/actions/workflows/ci.yml/badge.svg)](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle/actions/workflows/ci.yml) [![Packagist Version](https://img.shields.io/packagist/v/nowo-tech/doctrine-deadlock-retry-bundle.svg?style=flat)](https://packagist.org/packages/nowo-tech/doctrine-deadlock-retry-bundle) [![Packagist Downloads](https://img.shields.io/packagist/dt/nowo-tech/doctrine-deadlock-retry-bundle.svg)](https://packagist.org/packages/nowo-tech/doctrine-deadlock-retry-bundle) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php)](https://php.net) [![Symfony](https://img.shields.io/badge/Symfony-6.4%20%7C%207.4%20%7C%208.0%20%7C%208.1-000000?logo=symfony)](https://symfony.com) [![GitHub stars](https://img.shields.io/github/stars/nowo-tech/DoctrineDeadlockRetryBundle.svg?style=social&label=Star)](https://github.com/nowo-tech/DoctrineDeadlockRetryBundle) [![Coverage](https://img.shields.io/badge/Coverage-99.55%25-brightgreen)](#tests-and-coverage)
 
 > ⭐ **Found this useful?** Install from Packagist and give it a star on GitHub.
 
@@ -80,8 +80,8 @@ public function save(Order $order): void
 
 ## Tests and coverage
 
-- Tests: PHPUnit (PHP)
-- PHP: 100%
+- Tests: PHPUnit (unit, integration, and the real-database suite `make test-db` on MySQL, MariaDB and PostgreSQL)
+- PHP: 99.55% lines (665/668, CI run 49878824052 on `main`; `make test-coverage` and `composer coverage-check` fail below 99%)
 - TS/JS: N/A
 - Python: N/A
 
