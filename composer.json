@@ -91,7 +91,11 @@
         "test": "phpunit --colors=always",
         "test-unit": "phpunit --testsuite=Unit",
         "test-integration": "phpunit --testsuite=Integration",
-        "test-coverage": "phpunit --colors=always --coverage-html coverage --coverage-clover coverage.xml --coverage-text",
+        "test-coverage": [
+            "phpunit --colors=always --coverage-html coverage --coverage-clover coverage.xml --coverage-text",
+            "@coverage-check"
+        ],
+        "coverage-check": "sh .scripts/coverage-fail-under.sh coverage.xml 99",
         "cs-check": "php-cs-fixer fix --dry-run --diff",
         "cs-fix": "php-cs-fixer fix",
         "rector": "rector process",
@@ -108,7 +112,8 @@
     "scripts-descriptions": {
         "test": "Run PHPUnit tests",
         "test-unit": "Run Unit tests only",
-        "test-coverage": "Run PHPUnit tests with code coverage",
+        "test-coverage": "Run PHPUnit tests with code coverage; fails below 99% line coverage (REQ-TEST-003)",
+        "coverage-check": "Fail when the line coverage of coverage.xml is below 99% (REQ-TEST-003 / REQ-TEST-006)",
         "cs-check": "Check code style with PHP-CS-Fixer",
         "cs-fix": "Fix code style with PHP-CS-Fixer",
         "rector": "Apply Rector refactoring",

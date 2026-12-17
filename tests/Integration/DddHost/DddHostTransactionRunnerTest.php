@@ -17,6 +17,7 @@ use Nowo\DoctrineDeadlockRetryBundle\Tests\Fixtures\DddHost\Infrastructure\Deadl
 use Nowo\DoctrineDeadlockRetryBundle\Tests\Fixtures\DddHost\Infrastructure\InMemoryOrderRepository;
 use Nowo\DoctrineDeadlockRetryBundle\Tests\Fixtures\DddHost\Infrastructure\TransactionalEntityManager;
 use Nowo\DoctrineDeadlockRetryBundle\Tests\Integration\Service\DeadlockRetryBundleIntegrationTest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
@@ -27,9 +28,8 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  * application service that depends only on its own TransactionRunner port. The infrastructure adapter implements
  * that port with the container's DeadlockRetryInterface alias. The standard host path (concrete service, flush())
  * is covered by {@see DeadlockRetryBundleIntegrationTest}.
- *
- * @covers \Nowo\DoctrineDeadlockRetryBundle\Service\DeadlockRetryService
  */
+#[CoversClass(DeadlockRetryService::class)]
 final class DddHostTransactionRunnerTest extends TestCase
 {
     public function testDeadlockedUnitOfWorkIsReplayedOnAFreshManagerAndEventsArePublishedOnceAfterCommit(): void
