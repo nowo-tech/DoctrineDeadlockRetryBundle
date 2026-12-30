@@ -80,7 +80,7 @@ public function save(Order $order): void
 
 ## Tests and coverage
 
-- Tests: PHPUnit (unit, integration, and the real-database suite `make test-db` on MySQL, MariaDB and PostgreSQL)
+- Tests: PHPUnit (unit, integration, and the real-database suite `make test-with-db` on MySQL, MariaDB and PostgreSQL)
 - PHP: 99.55% lines (665/668, CI run 49878824052 on `main`; `make test-coverage` and `composer coverage-check` fail below 99%)
 - TS/JS: N/A
 - Python: N/A

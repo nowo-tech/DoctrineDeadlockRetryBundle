@@ -27,7 +27,7 @@ use const PHP_VERSION_ID;
 /**
  * Base class of the real-database tests. They run only when the DSN of a server is set:
  * DDRB_MYSQL_URL, DDRB_MARIADB_URL, DDRB_MARIADB118_URL (mysql://…) and DDRB_POSTGRES_URL (pgsql://…).
- * `make test-db` starts the servers.
+ * `make test-with-db` starts the servers.
  *
  * @author Héctor Franco Aceituno <hectorfranco@nowo.tech>
  * @copyright 2026 Nowo.tech
@@ -83,7 +83,7 @@ abstract class DatabaseTestCase extends TestCase
         $url = getenv($environmentVariable);
 
         if (!is_string($url) || $url === '') {
-            self::markTestSkipped($environmentVariable . ' is not set (run `make test-db`).');
+            self::markTestSkipped($environmentVariable . ' is not set (run `make test-with-db`).');
         }
 
         $this->url        = $url;

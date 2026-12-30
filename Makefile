@@ -9,7 +9,7 @@ COMPOSE_BIN := $(shell docker compose version >/dev/null 2>&1 && echo "docker co
 dc = $(SHELL) -c '$(COMPOSE_BIN) -f $(COMPOSE_FILE) $(1)'
 SERVICE_PHP := php
 
-.PHONY: test-db coverage-check help up down down-dev build shell install assets test test-coverage coverage-php-percent cs-check cs-fix qa clean release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor update validate setup-hooks check-no-cursor-coauthor check-open-prs strip-cursor-coauthor-from-history
+.PHONY: test-db test-with-db test-coverage-with-db ensure-up coverage-check help up down down-dev build shell install assets test test-coverage coverage-php-percent cs-check cs-fix qa clean release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor update validate setup-hooks check-no-cursor-coauthor check-open-prs strip-cursor-coauthor-from-history
 
 help:
 	@echo "Doctrine Deadlock Retry Bundle - Development Commands"
@@ -26,8 +26,10 @@ help:
 	@echo "  assets          No-op (no frontend in this bundle)"
 	@echo "  test            Run PHPUnit tests"
 	@echo "  test-coverage   Run tests with code coverage (fails below 99% lines)"
-	@echo "  coverage-check  Fail when coverage.xml is below 99% line coverage (REQ-TEST-006)"
-	@echo "  test-db         Start MySQL 8.4, MariaDB 11.4 and 11.8, PostgreSQL 16 and run the real-database tests"
+	@echo "  coverage-check  Run tests with code coverage and fail below 99% lines (REQ-TEST-006)"
+	@echo "  test-with-db    Start MySQL 8.4, MariaDB 11.4 and 11.8, PostgreSQL 16 and run the real-database tests"
+	@echo "  test-coverage-with-db  Same tests with a text coverage report"
+	@echo "  test-db         Alias of test-with-db"
 	@echo "  cs-check        Check code style"
 	@echo "  cs-fix          Fix code style"
 	@echo "  rector          Apply Rector refactoring"
@@ -80,17 +82,25 @@ test: ensure-up
 	@$(call dc,exec $(SERVICE_PHP) composer test)
 
 # Real deadlock / lock wait / serialization tests (tests/Database): starts the "db" profile servers, runs, stops them.
-test-db: ensure-up
-	@$(call dc,--profile db up -d --wait mysql mariadb mariadb118 postgres)
-	@$(call dc,exec -T -e DDRB_MYSQL_URL=mysql://root:root@mysql:3306/ddrb -e DDRB_MARIADB_URL=mysql://root:root@mariadb:3306/ddrb -e DDRB_MARIADB118_URL=mysql://root:root@mariadb118:3306/ddrb -e DDRB_POSTGRES_URL=pgsql://postgres:root@postgres:5432/ddrb $(SERVICE_PHP) vendor/bin/phpunit --testsuite Database --no-coverage --fail-on-skipped); \
-	status=$$?; $(call dc,--profile db stop mysql mariadb mariadb118 postgres); exit $$status
+DB_SERVERS := mysql mariadb mariadb118 postgres
+DB_ENV := -e DDRB_MYSQL_URL=mysql://root:root@mysql:3306/ddrb -e DDRB_MARIADB_URL=mysql://root:root@mariadb:3306/ddrb -e DDRB_MARIADB118_URL=mysql://root:root@mariadb118:3306/ddrb -e DDRB_POSTGRES_URL=pgsql://postgres:root@postgres:5432/ddrb
+# $(call db-tests,<phpunit options>): keeps the exit code of PHPUnit and always stops the servers.
+db-tests = $(call dc,--profile db up -d --wait $(DB_SERVERS)) && { $(call dc,exec -T $(DB_ENV) $(SERVICE_PHP) vendor/bin/phpunit --testsuite Database --fail-on-skipped $(1)); status=$$?; $(call dc,--profile db stop $(DB_SERVERS)); exit $$status; }
+
+test-with-db: ensure-up
+	@$(call db-tests,--no-coverage)
+
+test-coverage-with-db: ensure-up
+	@$(call db-tests,--coverage-text)
+
+test-db: test-with-db
 
 test-coverage: ensure-up
 	@$(call dc,exec $(SERVICE_PHP) composer test-coverage) | tee coverage-php.txt
 	./.scripts/php-coverage-percent.sh coverage-php.txt
 
-coverage-check: ensure-up
-	@$(call dc,exec -T $(SERVICE_PHP) composer coverage-check)
+# test-coverage runs the suite, writes a new coverage.xml and fails below the threshold.
+coverage-check: test-coverage
 
 cs-check: ensure-up
 	@$(call dc,exec -T $(SERVICE_PHP) composer cs-check)

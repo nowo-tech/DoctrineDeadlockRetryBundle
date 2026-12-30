@@ -16,7 +16,7 @@
         <testsuite name="Integration">
             <directory>tests/Integration</directory>
         </testsuite>
-        <!-- Real MySQL / MariaDB / PostgreSQL tests: skipped unless DDRB_*_URL is set (make test-db). -->
+        <!-- Real MySQL / MariaDB / PostgreSQL tests: skipped unless DDRB_*_URL is set (make test-with-db). -->
         <testsuite name="Database">
             <directory>tests/Database</directory>
         </testsuite>
